@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+
+<AnchorPane prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mx.utng.controller.PaisesController">
+
+    <ImageView fitHeight="700.0" fitWidth="1100.0" pickOnBounds="true" preserveRatio="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <image>
+            <Image url="@../../../img/fondo.jpg" />
+        </image>
+    </ImageView>
+
+    <AnchorPane style="-fx-background-color: rgba(0,0,0,0.55);" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+
+    <BorderPane style="-fx-background-color: rgba(20,43,219.0);" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <top>
+            <Label text="Paises" BorderPane.alignment="CENTER">
+                <font>
+                    <Font name="System Bold" size="24" />
+                </font>
+                <padding>
+                    <Insets bottom="15" top="15" />
+                </padding>
+            </Label>
+        </top>
+
+        <center>
+
+            <VBox spacing="15" style="-fx-background-color: rgba(20,219,219.0);">
+
+                <padding>
+                    <Insets bottom="20" left="20" right="20" top="20" />
+                </padding>
+
+                <GridPane hgap="10" vgap="10">
+
+                    <Label text="Pais" />
+                    <TextField fx:id="txtPais" GridPane.columnIndex="1" />
+
+                    <Label text="Poblacion" GridPane.rowIndex="2" />
+                    <TextField fx:id="txtPoblacion" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Capital" GridPane.columnIndex="2" />
+                    <TextField fx:id="txtCapital" GridPane.columnIndex="3" />
+
+                    <Label text="Moneda" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                    <TextField fx:id="txtMoneda" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                    <Button fx:id="btnGuardar" onAction="#guardarPais" style="-fx-background-color: #DB14DB; -fx-text-fill: black; -fx-font-weight: bold;" text="Guardar" GridPane.columnIndex="7" GridPane.rowIndex="1" />
+                    <Button fx:id="btnNuevo" onAction="#nuevo" style="-fx-background-color: #DB14DB; -fx-text-fill: black;" text="Nuevo" textFill="#ff00ee" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+                    <Button fx:id="btnActualizar" onAction="#actualizar" style="-fx-background-color: #DB14DB; -fx-text-fill: black; -fx-font-weight: bold;" text="Actualizar" GridPane.columnIndex="8" GridPane.rowIndex="1" />
+                    <Button fx:id="btnEliminar" onAction="#eliminar" style="-fx-background-color: #DB14DB; -fx-text-fill: black;" text="Eliminar" GridPane.columnIndex="9" GridPane.rowIndex="1" />
+                    <Label text="Buscar por ID" GridPane.columnIndex="10" GridPane.rowIndex="1" />
+                    <TextField fx:id="txtBuscar" GridPane.columnIndex="11" GridPane.rowIndex="1" />
+                    <Button fx:id="btnBuscar" onAction="#buscar" style="-fx-background-color: #DB14DB; -fx-text-fill: black; -fx-font-weight: bold;" text="Buscar" GridPane.columnIndex="12" GridPane.rowIndex="1" />
+
+                    <columnConstraints>
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+                  <ColumnConstraints />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                  <RowConstraints />
+                    </rowConstraints>
+
+                </GridPane>
+
+                <HBox spacing="10" />
+
+                <HBox spacing="10" />
+
+                <TableView fx:id="tblPaises" prefHeight="482.0" prefWidth="1060.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="90" text="ID" />
+                        <TableColumn fx:id="colPais" prefWidth="160" text="Pais" />
+                        <TableColumn fx:id="colCapital" prefWidth="160" text="Capital" />
+                        <TableColumn fx:id="colPoblacion" prefWidth="130" text="Poblacion" />
+                        <TableColumn fx:id="colMoneda" prefWidth="120" text="Moneda" />
+                    </columns>
+                </TableView>
+
+            </VBox>
+
+        </center>
+
+    </BorderPane>
+
+</AnchorPane>
